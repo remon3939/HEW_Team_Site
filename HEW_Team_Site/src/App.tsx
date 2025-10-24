@@ -1,15 +1,12 @@
-import Header from './components/Header/Header';
-import Main from './components/Main/Goods';
+import React from "react";
+import SearchBar from "./components/SearchBar/SearchBar";
 
-
-function App() {
+const App: React.FC = () => {
   return (
-    <>
-      <Header />
-      <Main />
-    </>
+    <div>
+      <SearchBar />
+    </div>
   );
-}
+};
 
 export default App;
-
