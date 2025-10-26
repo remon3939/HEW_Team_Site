@@ -1,11 +1,18 @@
-import React from "react";
-import SearchBar from "./components/SearchBar/SearchBar";
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import Header from './components/Header/Header';
+import Goods from './components/Main/Goods';
+import Item from './components/Main/Item/Item';
 
-const App: React.FC = () => {
+
+function App() {
   return (
-    <div>
-      <SearchBar />
-    </div>
+    <BrowserRouter>
+      <Header />
+      <Routes>
+        <Route path="/" element={<Goods />} />
+        <Route path="/item/:id" element={<Item />} />
+      </Routes>
+    </BrowserRouter>
   );
 };
 
