@@ -8,8 +8,8 @@ const SearchBar: React.FC = () => {
       display: 'flex',
       justifyContent: 'center',
       alignItems: 'center',
-      height: '100vh',
-      backgroundColor: '#f9f9f9'
+      // height: '100vh',
+      // backgroundColor: '#f9f9f9'
     }}>
       <input
         type="text"
@@ -17,7 +17,7 @@ const SearchBar: React.FC = () => {
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         style={{
-          width: '300px',
+          width: '400px',
           padding: '10px',
           fontSize: '16px',
           border: '1px solid #ccc',
