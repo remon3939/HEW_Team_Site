@@ -1,101 +1,156 @@
-import React, { useEffect, useState, useRef } from "react";
-import { useParams, useNavigate } from "react-router-dom";
-
-/**
- * Slideshow
- * - URL の :id を使って Fake Store API から商品を取得
- * - 同カテゴリの商品を追加で取得して画像配列を作る（カテゴリ内の複数画像でスライド表示）
- * - 簡易スライド（自動・手動）
- */
+import React, { useState } from "react";
 
 function Slideshow() {
-  const { id } = useParams();
-  const navigate = useNavigate();
-  const [product, setProduct] = useState(null);
-  const [images, setImages] = useState([]);
+  const [images, setImages] = useState([]); // 商品画像URL配列
   const [index, setIndex] = useState(0);
-  const [loading, setLoading] = useState(true);
-  const timerRef = useRef(null);
+  const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    async function load() {
-      try {
-        setLoading(true);
-        const res = await fetch(`https://fakestoreapi.com/products/${id}`);
-        const p = await res.json();
-        setProduct(p);
-
-        // 同カテゴリの他商品を取り、画像一覧にする（ユニーク）
-        const catRes = await fetch(`https://fakestoreapi.com/products/category/${encodeURIComponent(p.category)}`);
-        const catItems = await catRes.json();
-        const imgs = Array.from(new Set([p.image, ...catItems.map(ci => ci.image)]));
-        setImages(imgs);
-        setIndex(0);
-      } catch (e) {
-        console.error(e);
-      } finally {
-        setLoading(false);
-      }
-    }
-    load();
-  }, [id]);
-
-  useEffect(() => {
-    // 自動再生（3秒ごと）
-    if (images.length <= 1) return;
-    timerRef.current = setInterval(() => {
-      setIndex((prev) => (prev + 1) % images.length);
-    }, 3000);
-    return () => clearInterval(timerRef.current);
-  }, [images]);
-
-  const prev = () => {
-    clearInterval(timerRef.current);
-    setIndex((i) => (i - 1 + images.length) % images.length);
-  };
-  const next = () => {
-    clearInterval(timerRef.current);
-    setIndex((i) => (i + 1) % images.length);
+  const nextSlide = () => {
+    if (!images.length) return;
+    setIndex((index + 1) % images.length);
   };
 
-  if (loading) return <div>読み込み中…</div>;
-  if (!product) return <div>商品が見つかりません。</div>;
+  const prevSlide = () => {
+    if (!images.length) return;
+    setIndex((index - 1 + images.length) % images.length);
+  };
+
+  const handleThumbnailClick = (i) => {
+    if (!images.length) return;
+    setIndex(i);
+  };
+
+  if (loading) return <p>読み込み中...</p>;
 
   return (
-    <div>
-      <button onClick={() => navigate(-1)} style={{ marginBottom: 12 }}>← 戻る</button>
-
-      <div style={{ display: "flex", gap: 20 }}>
-        <div style={{ minWidth: 420, textAlign: "center" }}>
-          <div style={{ border: "1px solid #ddd", borderRadius: 8, padding: 12 }}>
-            {images.length > 0 ? (
-              <>
-                <img
-                  src={images[index]}
-                  alt={`slide-${index}`}
-                  style={{ width: 380, height: 380, objectFit: "contain" }}
-                />
-                <div style={{ marginTop: 8 }}>
-                  <button onClick={prev} style={{ marginRight: 8 }}>◀</button>
-                  <button onClick={next}>▶</button>
-                </div>
-                <div style={{ marginTop: 8, color: "#666" }}>
-                  {index + 1} / {images.length}
-                </div>
-              </>
-            ) : (
-              <div>画像がありません</div>
-            )}
-          </div>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        marginTop: "30px",
+      }}
+    >
+      {/* 中央のスライドエリア */}
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        {/* 左側：サムネイル一覧 */}
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "10px",
+            marginRight: "20px",
+          }}
+        >
+          {(images.length ? images : Array.from({ length: 5 })).map(
+            (img, i) => (
+              <div
+                key={i}
+                onClick={() => handleThumbnailClick(i)}
+                style={{
+                  width: "60px",
+                  height: "60px",
+                  border:
+                    i === index
+                      ? "2px solid #000"
+                      : "1px solid #ccc",
+                  borderRadius: "4px",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  cursor: images.length ? "pointer" : "default",
+                }}
+              >
+                {images.length > 0 && (
+                  <img
+                    src={img}
+                    alt={`thumb-${i}`}
+                    style={{
+                      width: "90%",
+                      height: "90%",
+                      objectFit: "contain",
+                    }}
+                  />
+                )}
+              </div>
+            )
+          )}
         </div>
 
-        <div style={{ flex: 1 }}>
-          <h2>{product.title}</h2>
-          <p style={{ fontWeight: 700 }}>¥{Math.round(product.price)}</p>
-          <p>{product.description}</p>
-          <p style={{ color: "#666" }}>カテゴリ: {product.category}</p>
+        {/* 左矢印 */}
+        <button
+          onClick={prevSlide}
+          disabled={!images.length}
+          style={{
+            background: "none",
+            border: "none",
+            fontSize: "32px",
+            cursor: images.length ? "pointer" : "default",
+            marginRight: "10px",
+          }}
+        >
+          ◀
+        </button>
+
+        {/* 中央のメイン画像 */}
+        <div
+          style={{
+            width: "500px",
+            height: "500px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            border: "2px solid #ccc", // ✅ 枠線のみ
+            borderRadius: "8px",
+          }}
+        >
+          {images.length > 0 && (
+            <img
+              src={images[index]}
+              alt={`main-${index}`}
+              style={{
+                width: "90%",
+                height: "90%",
+                objectFit: "contain",
+              }}
+            />
+          )}
         </div>
+
+        {/* 右矢印 */}
+        <button
+          onClick={nextSlide}
+          disabled={!images.length}
+          style={{
+            background: "none",
+            border: "none",
+            fontSize: "32px",
+            cursor: images.length ? "pointer" : "default",
+            marginLeft: "10px",
+          }}
+        >
+          ▶
+        </button>
       </div>
+
+      {/* 下部メッセージ */}
+      {images.length === 0 && (
+        <p
+          style={{
+            marginTop: "15px",
+            textAlign: "center",
+            color: "#666",
+          }}
+        >
+          画像が見つかりませんでした。
+        </p>
+      )}
     </div>
   );
 }
