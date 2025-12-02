@@ -1,9 +1,10 @@
 import React, { useState } from "react";
 
-function Slideshow() {
-  const [images, setImages] = useState([]); // 商品画像URL配列
-  const [index, setIndex] = useState(0);
-  const [loading, setLoading] = useState(false);
+const Slideshow: React.FC = () => {
+  // 商品画像URL配列
+  const [images, setImages] = useState<string[]>([]);
+  const [index, setIndex] = useState<number>(0);
+  const [loading, setLoading] = useState<boolean>(false);
 
   const nextSlide = () => {
     if (!images.length) return;
@@ -15,7 +16,7 @@ function Slideshow() {
     setIndex((index - 1 + images.length) % images.length);
   };
 
-  const handleThumbnailClick = (i) => {
+  const handleThumbnailClick = (i: number) => {
     if (!images.length) return;
     setIndex(i);
   };
@@ -23,20 +24,21 @@ function Slideshow() {
   if (loading) return <p>読み込み中...</p>;
 
   return (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        marginTop: "30px",
-      }}
-    >
-      {/* 中央のスライドエリア */}
       <div
         style={{
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
+          // width: "60vw",              
+          // maxWidth: "1200px",      
+          // minWidth: "780px",
+          // minHeight: "calc(100vh - 140px)",
+          // borderRight: "2px solid black",
+          // color: "black",
+          // position: "fixed",
+          // top: "140px",
+          // left: "0",
+          // zIndex: "700",
         }}
       >
         {/* 左側：サムネイル一覧 */}
@@ -57,9 +59,7 @@ function Slideshow() {
                   width: "60px",
                   height: "60px",
                   border:
-                    i === index
-                      ? "2px solid #000"
-                      : "1px solid #ccc",
+                    i === index ? "2px solid #000" : "1px solid #ccc",
                   borderRadius: "4px",
                   display: "flex",
                   alignItems: "center",
@@ -137,22 +137,21 @@ function Slideshow() {
         >
           ▶
         </button>
-      </div>
+      
 
-      {/* 下部メッセージ */}
       {images.length === 0 && (
-        <p
-          style={{
-            marginTop: "15px",
-            textAlign: "center",
-            color: "#666",
-          }}
-        >
-          画像が見つかりませんでした。
-        </p>
+          <p
+            style={{
+              marginTop: "15px",
+              textAlign: "center",
+              color: "#666",
+            }}
+          >
+            画像が見つかりませんでした。
+          </p>
       )}
-    </div>
+      </div>
   );
-}
+};
 
 export default Slideshow;

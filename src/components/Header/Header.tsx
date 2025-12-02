@@ -1,6 +1,7 @@
 import styles from './Header.module.css';
 import Menu from './Menu/Menu';
 import SearchBar from './SearchBar/SearchBar';
+import logo from '../../assets/Hew_Logo_2.png';
 import { Link } from 'react-router-dom'
 
 // Dummyはレイアウト確認用の仮置き
@@ -9,7 +10,7 @@ function Header() {
   return (
     <header className={styles.header}>
       <div className={styles.headerTop}>
-        <div className={styles.logoDummy}>ロゴ</div>
+        <img src={logo} alt="ロゴ" className={styles.logoImg} />
         <SearchBar/>
         <div className={styles.userActions}>
           <div className={styles.notificationDummy}>通知</div>
@@ -20,7 +21,7 @@ function Header() {
       <div className={styles.headerBottom}>
         <Menu />
         <nav className={styles.headerNav}>
-          <Link to="/" className={styles.navLink}>雑貨屋</Link>
+          <Link to="/goods" className={styles.navLink}>雑貨屋</Link>
           <Link to="#" className={styles.navLink}>コード</Link>
           <Link to="#" className={styles.navLink}>マイリスト</Link>
         </nav>
