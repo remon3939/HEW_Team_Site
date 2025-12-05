@@ -1,0 +1,73 @@
+.navigation-bar {
+  background: rgba(30, 41, 59, 0.95);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  padding: 0;
+  gap: 0;
+}
+
+.menu-button {
+  background: white;
+  border: none;
+  color: #1e293b;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 24px 24px;
+  border-radius: 0;
+  transition: all 0.2s ease;
+}
+
+.menu-button:hover {
+  background: #f8fafc;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.hamburger-icon {
+  font-size: 20px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  flex: 1;
+  padding: 0 32px;
+}
+
+.nav-link {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 24px 0;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.nav-link:hover {
+  color: white;
+  border-bottom-color: rgba(255, 255, 255, 0.5);
+}
+
+.listing-button {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.9);
+  border: none;
+  border-radius: 8px;
+  padding: 24px 24px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.listing-button:hover {
+  color: white;
+  background: rgba(255, 255, 255, 0.1);
+}
