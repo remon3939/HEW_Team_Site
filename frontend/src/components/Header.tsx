@@ -1,6 +1,7 @@
 import "./Header.css";
 import Menu from "./Menu";
 import SearchBar from "./SearchBar";
+import { useNavigate } from "react-router-dom";
 
 interface HeaderProps {
   onSearchChange?: (query: string) => void;
@@ -15,6 +16,9 @@ function Header({
   onLogoClick,
   onSellClick,
 }: HeaderProps) {
+
+  const navigate = useNavigate();   // ← これで遷移準備OK！
+
   return (
     <header className="header">
       <div className="headerTop">
@@ -26,7 +30,21 @@ function Header({
         </div>
         <div className="headerRight">
           <div className="notificationDummy">通知</div>
-          <div className="loginDummy">ログイン</div>
+
+          {/* ← ログインボタンをクリック可能に変更！ */}
+          <button
+            className="loginDummy"
+            onClick={() => navigate("/login")}
+            style={{
+              background: "none",
+              border: "none",
+              cursor: "pointer",
+              font: "inherit",
+              color: "inherit",
+            }}
+          >
+            ログイン
+          </button>
         </div>
       </div>
 
