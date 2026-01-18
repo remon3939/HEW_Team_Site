@@ -1,7 +1,7 @@
 import "./Header.css";
 import Menu from "./Menu";
 import SearchBar from "./SearchBar";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 
 interface HeaderProps {
   onSearchChange?: (query: string) => void;
@@ -23,7 +23,7 @@ function Header({
     <header className="header">
       <div className="headerTop">
         <div className="headerLeft">
-          <div className="logoDummy">ロゴ</div>
+          <img src={logoPath} alt="ロゴ" className="logoImg" />
         </div>
         <div className="headerCenter">
           <SearchBar onSearchChange={onSearchChange} />
@@ -33,15 +33,15 @@ function Header({
 
           {/* ← ログインボタンをクリック可能に変更！ */}
           <button
-            className="loginDummy"
+            className="loginButton"
             onClick={() => navigate("/login")}
-            style={{
-              background: "none",
-              border: "none",
-              cursor: "pointer",
-              font: "inherit",
-              color: "inherit",
-            }}
+            // style={{
+            //   background: "none",
+            //   border: "none",
+            //   cursor: "pointer",
+            //   font: "inherit",
+            //   color: "inherit",
+            // }}
           >
             ログイン
           </button>
@@ -51,10 +51,11 @@ function Header({
       <div className="headerBottom">
         <Menu />
         <nav className="headerNav">
-          <a href="#">雑貨屋</a>
-          <a href="#">コード</a>
-          <a href="#">マイリスト</a>
+          <Link to="/goods">雑貨屋</Link>
+          <Link to="/code">コード</Link>
+          <Link to="/favorites">マイリスト</Link>
         </nav>
+
         <button
           className="sellLink"
           onClick={() => {
@@ -63,11 +64,11 @@ function Header({
             }
           }}
           style={{
-            background: "none",
+            background: "transparent",
             border: "none",
             cursor: "pointer",
             textDecoration: "none",
-            color: "inherit",
+            color: "white",
             font: "inherit",
           }}
         >
