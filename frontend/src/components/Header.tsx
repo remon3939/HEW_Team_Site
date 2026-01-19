@@ -16,22 +16,50 @@ function Header({
   onLogoClick,
   onSellClick,
 }: HeaderProps) {
+  const navigate = useNavigate();
 
-  const navigate = useNavigate();   // ← これで遷移準備OK！
+  /**
+   * ロゴクリック時：
+   * 1. 全画面ロゴフェード演出を再生
+   * 2. ホーム（/）に戻る
+   */
+  const handleLogoClick = () => {
+    const play = (window as any).playHomeLogoTransition;
+
+    if (typeof play === "function") {
+      play(); // AppMain.tsx 側の演出を呼ぶ
+    } else {
+      // 保険：もし演出関数が無ければ普通に戻る
+      if (onLogoClick) {
+        onLogoClick();
+      } else {
+        navigate("/");
+      }
+    }
+  };
 
   return (
     <header className="header">
       <div className="headerTop">
         <div className="headerLeft">
-          <div className="logoDummy">ロゴ</div>
+          {/* ロゴ */}
+          <div
+            className="logoDummy"
+            onClick={handleLogoClick}
+            style={{ cursor: "pointer" }}
+          >
+            ロゴ
+          </div>
         </div>
+
         <div className="headerCenter">
           <SearchBar onSearchChange={onSearchChange} />
         </div>
+
         <div className="headerRight">
           <div className="notificationDummy">通知</div>
 
-          {/* ← ログインボタンをクリック可能に変更！ */}
+          {/* ログインボタン */}
           <button
             className="loginDummy"
             onClick={() => navigate("/login")}
@@ -50,11 +78,13 @@ function Header({
 
       <div className="headerBottom">
         <Menu />
+
         <nav className="headerNav">
           <a href="#">雑貨屋</a>
           <a href="#">コード</a>
           <a href="#">マイリスト</a>
         </nav>
+
         <button
           className="sellLink"
           onClick={() => {
@@ -66,7 +96,6 @@ function Header({
             background: "none",
             border: "none",
             cursor: "pointer",
-            textDecoration: "none",
             color: "inherit",
             font: "inherit",
           }}
