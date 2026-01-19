@@ -8,6 +8,8 @@ import ProductForm from "./components/ProductForm";
 import ProductDetail from "./components/ProductDetail";
 import OrderPage from "./components/OrderPage";
 import { Product } from "./services/api";
+import { Routes, Route, Navigate } from "react-router-dom";
+
 
 function App() {
   const [sidebarOpen, setSidebarOpen] = React.useState(false);
@@ -108,11 +110,39 @@ function App() {
         onListingClick={handleListingClick}
       />
       <Sidebar isOpen={sidebarOpen} onClose={handleCloseSidebar} />
-      <ProductList
+      {/* <ProductList
         key={refreshKey}
         searchQuery={searchQuery}
         onProductClick={handleProductClick}
-      />
+      /> */}
+
+      <Routes>
+        <Route
+          path="/goods"
+          element={
+            <ProductList
+              key={`goods-${refreshKey}`}
+              category="goods"
+              searchQuery={searchQuery}
+              onProductClick={handleProductClick}
+            />
+          }
+        />
+        <Route
+          path="/code"
+          element={
+            <ProductList
+              key={`code-${refreshKey}`}
+              category="code"
+              searchQuery={searchQuery}
+              onProductClick={handleProductClick}
+            />
+          }
+        />
+        {/* 最初に開いたときは雑貨へ */}
+        <Route path="/" element={<Navigate to="/goods" replace />} />
+      </Routes>
+      
       {showProductForm && <ProductForm onClose={handleCloseForm} />}
       {selectedProductId && (
         <ProductDetail
