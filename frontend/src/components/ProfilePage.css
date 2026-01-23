@@ -1,0 +1,100 @@
+/* ヘッダーが fixed / sticky で重なる場合の対策 */
+.ProfileMain {
+  padding-top: 160px; 
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.ProfileHeader {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.ProfileAvatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #ddd;
+}
+
+.ProfileName {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.ProfileStats {
+  display: flex;
+  gap: 80px;
+  align-items: center;
+  margin: 16px 0 10px;
+}
+
+.ProfileStat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+}
+
+.ProfileIconHeart {
+  color: red;
+  font-size: 28px;
+}
+
+.ProfileIconStar {
+  color: #f2c200;
+  font-size: 28px;
+}
+
+.ProfileDivider {
+  margin: 18px 0;
+}
+
+.ProfileSectionTitle {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.ProfileItemsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.ProfileItemCard {
+  background: #bcd9d6;
+  border-radius: 4px;
+  padding: 12px;
+  height: 260px;
+  display: flex;
+  align-items: flex-start;
+}
+
+.ProfileItemImageWrap {
+  background: #fff;
+  width: 100%;
+  height: 150px;
+  border: 2px solid #777;
+  position: relative;
+  overflow: hidden;
+}
+
+.ProfileItemImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ProfileItemFallback {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  font-weight: 700;
+}
+
+.ProfileEmpty {
+  color: #666;
+}

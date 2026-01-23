@@ -7,6 +7,8 @@ import {
 } from "react-router-dom";
 import App from "./App";
 import LoginPage from "./components/LoginPage";
+import ProfilePage from "./components/ProfilePage";
+
 
 /**
  * ホーム遷移用ロゴフェード演出
@@ -15,16 +17,15 @@ function HomeLogoTransition({ children }: { children: React.ReactNode }) {
   const [show, setShow] = useState(false);
   const navigate = useNavigate();
 
-  // Header などから呼ぶためにグローバルに公開（簡易版）
   (window as any).playHomeLogoTransition = () => {
-    setShow(true); // フェードイン
+    setShow(true);
 
     setTimeout(() => {
-      navigate("/"); // ホームへ
+      navigate("/");
     }, 250);
 
     setTimeout(() => {
-      setShow(false); // フェードアウト
+      setShow(false);
     }, 700);
   };
 
@@ -32,7 +33,6 @@ function HomeLogoTransition({ children }: { children: React.ReactNode }) {
     <>
       {children}
 
-      {/* 全画面オーバーレイ */}
       <div className={`home-logo-overlay ${show ? "show" : ""}`}>
         <img
           src="/Hew_Logo_longver.PNG"
@@ -49,10 +49,8 @@ const AppMain: React.FC = () => {
     <Router>
       <HomeLogoTransition>
         <Routes>
-          {/* ログインページ */}
           <Route path="/login" element={<LoginPage />} />
-
-          {/* メインのフリマアプリ */}
+          <Route path="/profile" element={<ProfilePage />} />
           <Route path="/" element={<App />} />
         </Routes>
       </HomeLogoTransition>
