@@ -12,11 +12,13 @@ import { StarIcon, StarFilledIcon } from "./Icons";
 
 interface ProductListProps {
   searchQuery: string;
+  category: "goods" | "code"; 
   onProductClick?: (productId: number | string) => void;
 }
 
 const ProductList: React.FC<ProductListProps> = ({
   searchQuery,
+  category, 
   onProductClick,
 }) => {
   const [products, setProducts] = useState<Product[]>([]);
@@ -39,7 +41,7 @@ const ProductList: React.FC<ProductListProps> = ({
     } else {
       loadProducts();
     }
-  }, [sortBy, sortOrder, searchQuery, showFavoritesOnly, minPrice, maxPrice]);
+  },  [sortBy, sortOrder, searchQuery, showFavoritesOnly, minPrice, maxPrice, category]);
 
   const loadProducts = async () => {
     setLoading(true);
@@ -47,14 +49,17 @@ const ProductList: React.FC<ProductListProps> = ({
       // バックエンドから商品を取得
       let apiProducts: Product[] = [];
       try {
-        apiProducts = await getProducts(sortBy, sortOrder);
+        apiProducts = await getProducts(sortBy, sortOrder, category);
       } catch (error) {
         console.warn("バックエンドからの商品取得に失敗しました:", error);
       }
 
       // ローカルストレージから商品を取得
       const localProducts = getProductsFromLocalStorage();
-      const convertedLocalProducts = localProducts.map((local) => ({
+      const filteredLocalProducts = localProducts.filter(
+        (p: any) => (p.category ?? "goods") === category
+      );
+      const convertedLocalProducts = filteredLocalProducts.map((local) => ({
         ...convertLocalProductToProduct(local),
         originalId: local.id, // 元のローカルIDを保持
       }));
@@ -81,7 +86,11 @@ const ProductList: React.FC<ProductListProps> = ({
       console.error("商品の読み込みに失敗しました:", error);
       // エラーが発生してもローカルストレージの商品は表示
       const localProducts = getProductsFromLocalStorage();
-      const convertedLocalProducts = localProducts.map((local) => ({
+      // categoryないデータはgoods扱い
+      const filteredLocalProducts = localProducts.filter(
+        (p: any) => (p.category ?? "goods") === category
+      ); 
+      const convertedLocalProducts = filteredLocalProducts.map((local) => ({
         ...convertLocalProductToProduct(local),
         originalId: local.id, // 元のローカルIDを保持
       }));
@@ -114,14 +123,16 @@ const ProductList: React.FC<ProductListProps> = ({
       // バックエンドから検索
       let apiProducts: Product[] = [];
       try {
-        apiProducts = await searchProducts(query, sortBy, sortOrder);
+        apiProducts = await searchProducts(query, sortBy, sortOrder, category);
       } catch (error) {
         console.warn("バックエンドからの検索に失敗しました:", error);
       }
 
       // ローカルストレージから検索
       const localProducts = getProductsFromLocalStorage();
-      const filteredLocal = localProducts.filter(
+      const filteredLocal = localProducts
+      .filter((p: any) => (p.category ?? "goods") === category)
+      .filter(
         (p) =>
           p.name.toLowerCase().includes(query.toLowerCase()) ||
           p.description.toLowerCase().includes(query.toLowerCase())
@@ -153,11 +164,14 @@ const ProductList: React.FC<ProductListProps> = ({
       console.error("検索に失敗しました:", error);
       // エラーが発生してもローカルストレージの商品は検索
       const localProducts = getProductsFromLocalStorage();
-      const filteredLocal = localProducts.filter(
-        (p) =>
-          p.name.toLowerCase().includes(query.toLowerCase()) ||
-          p.description.toLowerCase().includes(query.toLowerCase())
-      );
+      const filteredLocal = localProducts
+        .filter((p: any) => (p.category ?? "goods") === category)
+        .filter(
+          (p) =>
+            p.name.toLowerCase().includes(query.toLowerCase()) ||
+            p.description.toLowerCase().includes(query.toLowerCase())
+        );
+
       const convertedLocalProducts = filteredLocal.map((local) => ({
         ...convertLocalProductToProduct(local),
         originalId: local.id, // 元のローカルIDを保持

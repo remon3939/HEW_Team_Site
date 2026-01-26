@@ -14,6 +14,10 @@ const ProductForm: React.FC<ProductFormProps> = ({ onClose }) => {
     description: "",
     image: null as File | null,
   });
+
+  // カテゴリ（仮）
+  const [category, setCategory] = useState<"goods" | "code">("goods");
+
   const [preview, setPreview] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -60,12 +64,17 @@ const ProductForm: React.FC<ProductFormProps> = ({ onClose }) => {
 
     setLoading(true);
     try {
+      // ★仮：選んだカテゴリ確認
+      console.log("フォームの選択カテゴリ:", category);
+
+
       // まずローカルストレージに保存
       const localProduct = await saveProductToLocalStorage(
         formData.name,
         formData.price,
         formData.description,
-        formData.image
+        formData.image,
+        category
       );
       console.log("ローカルストレージに保存成功:", localProduct);
 
@@ -78,7 +87,6 @@ const ProductForm: React.FC<ProductFormProps> = ({ onClose }) => {
           "バックエンドへの保存に失敗しましたが、ローカルストレージには保存されました:",
           apiError
         );
-        // バックエンドへの保存に失敗しても、ローカルストレージには保存されているので続行
       }
 
       // フォームをリセット
@@ -88,13 +96,13 @@ const ProductForm: React.FC<ProductFormProps> = ({ onClose }) => {
         description: "",
         image: null,
       });
+      setCategory("goods"); // カテゴリも戻す
       setPreview(null);
       onClose();
     } catch (err: any) {
       console.error("出品エラー:", err);
       const errorMessage = err.message || "出品に失敗しました";
       setError(errorMessage);
-      // エラーが発生してもローディング状態を解除
     } finally {
       setLoading(false);
     }
@@ -109,6 +117,7 @@ const ProductForm: React.FC<ProductFormProps> = ({ onClose }) => {
             ×
           </button>
         </div>
+
         <form onSubmit={handleSubmit} className="product-form">
           {error && <div className="error-message">{error}</div>}
 
@@ -123,6 +132,41 @@ const ProductForm: React.FC<ProductFormProps> = ({ onClose }) => {
               required
               placeholder="商品名を入力"
             />
+          </div>
+
+          {/* カテゴリ選択（仮ボタン） */}
+          <div className="form-group">
+            <label>カテゴリ *</label>
+            <div style={{ display: "flex", gap: "8px" }}>
+              <button
+                type="button"
+                onClick={() => setCategory("goods")}
+                style={{
+                  padding: "8px 12px",
+                  borderRadius: "8px",
+                  border: "1px solid #ccc",
+                  cursor: "pointer",
+                  fontWeight: category === "goods" ? "bold" : "normal",
+                  opacity: category === "goods" ? 1 : 0.6,
+                }}
+              >
+                雑貨
+              </button>
+              <button
+                type="button"
+                onClick={() => setCategory("code")}
+                style={{
+                  padding: "8px 12px",
+                  borderRadius: "8px",
+                  border: "1px solid #ccc",
+                  cursor: "pointer",
+                  fontWeight: category === "code" ? "bold" : "normal",
+                  opacity: category === "code" ? 1 : 0.6,
+                }}
+              >
+                コード
+              </button>
+            </div>
           </div>
 
           <div className="form-group">

@@ -47,13 +47,13 @@ function HomeLogoTransition({ children }: { children: React.ReactNode }) {
 const AppMain: React.FC = () => {
   return (
     <Router>
-      <HomeLogoTransition>
-        <Routes>
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/profile" element={<ProfilePage />} />
-          <Route path="/" element={<App />} />
-        </Routes>
-      </HomeLogoTransition>
+      <Routes>
+        {/* ログインページ */}
+        <Route path="/login" element={<LoginPage />} />
+
+        {/* メインのフリマアプリ */}
+        <Route path="/*" element={<App />} />
+      </Routes>
     </Router>
   );
 };

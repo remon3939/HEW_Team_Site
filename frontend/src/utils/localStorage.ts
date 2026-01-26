@@ -12,7 +12,8 @@ export const saveProductToLocalStorage = async (
   name: string,
   price: string,
   description: string,
-  image: File | null
+  image: File | null,
+  category: "goods" | "code"
 ): Promise<LocalProduct> => {
   // 画像をBase64に変換
   let imageBase64: string | null = null;
@@ -30,6 +31,7 @@ export const saveProductToLocalStorage = async (
   // ローカル商品を作成
   const localProduct: LocalProduct = {
     id: `local_${Date.now()}`,
+    category,// 追加
     name,
     price: parseInt(price, 10),
     description: description || "",
@@ -80,6 +82,7 @@ export const convertLocalProductToProduct = (
 ): Product => {
   return {
     id: parseInt(localProduct.id.replace("local_", ""), 10) || 0,
+    category: (localProduct as any).category ?? "goods", 
     name: localProduct.name,
     price: localProduct.price,
     description: localProduct.description,
