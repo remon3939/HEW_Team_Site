@@ -1,0 +1,61 @@
+.contact-wrap {
+  padding: 24px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.contact-title {
+  margin: 0 0 16px;
+}
+
+.contact-card {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 16px;
+  padding: 16px;
+  display: grid;
+  gap: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+.contact-label {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.contact-input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+}
+
+.contact-textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  min-height: 160px;
+  resize: vertical;
+}
+
+.contact-button {
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  background: #f5f5f5;
+  cursor: pointer;
+}
+
+.contact-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.contact-ok {
+  color: #0a7;
+  margin: 8px 0 0;
+}
+
+.contact-ng {
+  color: #c33;
+  margin: 8px 0 0;
+}
