@@ -1,19 +1,22 @@
 import "./Header.css";
-
 import Menu from "./Menu";
 import SearchBar from "./SearchBar";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, NavLink, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-
+console.log("Header rendered");
 interface HeaderProps {
-  onSearchChange?: (query: string) => void;
+  inputValue: string;
+  setInputValue: (v: string) => void;
+  onSearch: (q: string) => void;
   logoPath?: string;
   onLogoClick?: () => void;
   onSellClick?: () => void;
 }
 
 function Header({
-  onSearchChange,
+  inputValue,
+  setInputValue,
+  onSearch,
   logoPath,
   onLogoClick,
   onSellClick,
@@ -38,18 +41,22 @@ function Header({
       <div className="headerTop">
         <div className="headerLeft">
           <div
-            className="logoDummy"
+            className="logo"
             onClick={() => {
               if (onLogoClick) onLogoClick();
             }}
             style={{ cursor: onLogoClick ? "pointer" : undefined }}
           >
-            <img src={logoPath} alt="ロゴ" className="logoImg" />
+            <img src={logoPath} alt="ロゴ"/>
           </div>
         </div>
 
         <div className="headerCenter">
-          <SearchBar onSearchChange={onSearchChange} />
+          <SearchBar
+            value={inputValue}
+            onValueChange={setInputValue}
+            onSearch={onSearch}
+          />
         </div>
 
         <div className="headerRight">
@@ -59,10 +66,10 @@ function Header({
 
           {}
           {loading ? (
-            <div className="loginDummy">確認中…</div>
+            <div className="authButton">確認中…</div>
           ) : isLoggedIn ? (
             <button
-              className="loginDummy"
+              className="authButton"
               onClick={onLogout}
               style={{
                 background: "none",
@@ -76,15 +83,8 @@ function Header({
             </button>
           ) : (
             <button
-              className="loginDummy"
+              className="authButton"
               onClick={() => navigate("/login")}
-              style={{
-                background: "none",
-                border: "none",
-                cursor: "pointer",
-                font: "inherit",
-                color: "inherit",
-              }}
             >
               ログイン
             </button>
@@ -96,23 +96,15 @@ function Header({
       <div className="headerBottom">
         <Menu />
         <nav className="headerNav">
-          <Link to="/goods">雑貨屋</Link>
-          <Link to="/code">コード</Link>
-          <Link to="/favorites">マイリスト</Link>
+          <NavLink to="/goods" className={({ isActive }) => isActive ? "active" : ""}>雑貨屋</NavLink>
+          <NavLink to="/code" className={({ isActive }) => isActive ? "active" : ""}>コード</NavLink>
+          <NavLink to="/favorites" className={({ isActive }) => isActive ? "active" : ""}>マイリスト</NavLink>
         </nav>
 
         <button
           className="sellLink"
           onClick={() => {
             if (onSellClick) onSellClick();
-          }}
-          style={{
-            background: "none",
-            border: "none",
-            cursor: "pointer",
-            textDecoration: "none",
-            color: "inherit",
-            font: "inherit",
           }}
         >
           出品

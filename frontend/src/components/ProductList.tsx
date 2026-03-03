@@ -46,12 +46,9 @@ const ProductList: React.FC<ProductListProps> = ({
   const [maxPrice, setMaxPrice] = useState<string>("");
 
   useEffect(() => {
-    if (searchQuery.trim()) {
-      performSearch(searchQuery);
-    } else {
-      loadProducts();
-    }
+    loadProducts();
   }, [sortBy, sortOrder, searchQuery, showFavoritesOnly, minPrice, maxPrice, category, favoritesOnly]);
+
 
   const loadProducts = async () => {
     setLoading(true);
@@ -79,6 +76,13 @@ const ProductList: React.FC<ProductListProps> = ({
       }
 
       allProducts = filterByPrice(allProducts);
+
+      const q = searchQuery.trim().toLowerCase();
+      if (q) {
+        allProducts = allProducts.filter((p) =>
+          (p.name ?? "").toLowerCase().includes(q)
+        );
+      }
 
       const sortedProducts = sortProducts(allProducts, sortBy, sortOrder);
       setProducts(sortedProducts);

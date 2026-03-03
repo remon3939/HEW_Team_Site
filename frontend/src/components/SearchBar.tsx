@@ -1,50 +1,22 @@
-import React, { useState } from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faSearch } from '@fortawesome/free-solid-svg-icons';
-import './Header.css';
-
-
-
-// 完成2025.11.26
-
-
-
-// この三点インストールしないと動かない
-
-// npm install @fortawesome/fontawesome-svg-core
-
-// npm install @fortawesome/free-solid-svg-icons
-
-// npm install @fortawesome/react-fontawesome
-
-
+import React from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faSearch } from "@fortawesome/free-solid-svg-icons";
+import "./Header.css";
 
 interface SearchBarProps {
-  onSearchChange?: (query: string) => void;
+  value: string;
+  onValueChange: (v: string) => void;
+  onSearch?: (query: string) => void; // Enter/クリックで発火
 }
 
-const SearchBar: React.FC<SearchBarProps> = ({ onSearchChange }) => {
-
-  const [query, setQuery] = useState('');
-
-
-
+const SearchBar: React.FC<SearchBarProps> = ({ value, onValueChange, onSearch }) => {
   const handleSearch = () => {
-    if (onSearchChange) {
-      onSearchChange(query);
-    } else {
-      alert(`検索ワード: ${query}`);
-    }
+    onSearch?.(value.trim());
   };
 
-  
-  const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter') {
-      handleSearch();
-    }
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") handleSearch();
   };
-
-
 
   return (
     <div className="searchBarContainer">
@@ -52,22 +24,14 @@ const SearchBar: React.FC<SearchBarProps> = ({ onSearchChange }) => {
         id="search-input"
         type="text"
         placeholder="商品を検索..."
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        onKeyPress={handleKeyPress}
+        value={value}
+        onChange={(e) => onValueChange(e.target.value)}
+        onKeyDown={handleKeyDown}   // onKeyPressより安定
         className="searchInput"
       />
-      <FontAwesomeIcon
-        icon={faSearch}
-        onClick={handleSearch}
-        className="searchIcon"
-      />
+      <FontAwesomeIcon icon={faSearch} onClick={handleSearch} className="searchIcon" />
     </div>
   );
-
 };
 
-
-
 export default SearchBar;
-

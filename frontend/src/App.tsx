@@ -31,7 +31,6 @@ function AppInner() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const [sidebarOpen, setSidebarOpen] = React.useState(false);
   const [showProductForm, setShowProductForm] = React.useState(false);
   const [selectedProductId, setSelectedProductId] = React.useState<
     number | string | null
@@ -44,7 +43,8 @@ function AppInner() {
     number | string | null
   >(null);
   const [refreshKey, setRefreshKey] = React.useState(0);
-  const [searchQuery, setSearchQuery] = React.useState("");
+  const [inputValue, setInputValue] = React.useState("");
+  const [searchQuery, setSearchQuery] = React.useState(""); 
 
   // ====== URLの ?productId= を操作する共通関数 ======
   const setProductIdInUrl = React.useCallback(
@@ -79,8 +79,6 @@ function AppInner() {
     setSelectedProductId(Number.isNaN(asNum) ? pid : asNum);
   }, [location.search]);
 
-  const handleMenuClick = () => setSidebarOpen(!sidebarOpen);
-  const handleCloseSidebar = () => setSidebarOpen(false);
 
   const handleListingClick = () => {
     if (!currentUserStudentId) {
@@ -141,26 +139,26 @@ function AppInner() {
     }
   };
 
-  const handleSearchChange = (query: string) => setSearchQuery(query);
-
+  const handleSearchChange = (v: string) => setInputValue(v);
+  const handleSearch = (q: string) => {
+        setSearchQuery(q);          // ← 確定検索を更新
+        console.log("PARENT handleSearch:", q);
+  };
   const handleLogoClick = () => {
+    setInputValue("");
     setSearchQuery("");
     setRefreshKey((prev) => prev + 1);
-
-    const searchInput = document.getElementById(
-      "search-input"
-    ) as HTMLInputElement;
-    if (searchInput) searchInput.value = "";
-
     window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+    };
 
   const logoPath = "/Hew_Logo_longver.PNG";
 
   return (
     <div className="App">
       <Header
-        onSearchChange={handleSearchChange}
+        inputValue={inputValue}
+        setInputValue={handleSearchChange}
+        onSearch={handleSearch}
         logoPath={logoPath}
         onLogoClick={handleLogoClick}
         onSellClick={handleListingClick}

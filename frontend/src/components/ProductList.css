@@ -27,7 +27,7 @@
   max-height: calc(100vh - 200px);
   overflow-y: auto;
   z-index: 10;
-  margin-left: -5%;
+  /* margin-left: -5%; */
 }
 
 .filter-panel-header {
