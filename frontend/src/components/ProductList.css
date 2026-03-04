@@ -22,12 +22,11 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   flex-shrink: 0;
   position: fixed;
-  top: 190px;
+  top: 180px;
   left: max(20px, calc((100vw - 1400px) / 2 + 20px));
   max-height: calc(100vh - 200px);
   overflow-y: auto;
   z-index: 10;
-  /* margin-left: -5%; */
 }
 
 .filter-panel-header {
@@ -113,12 +112,12 @@
   flex: 1;
   min-width: 0;
   margin-left: 289px;
+  margin-top: 120px;
 }
 
 .sort-container {
   display: flex;
   justify-content: flex-end;
-  margin-top: 64px;
   margin-bottom: 24px;
   align-items: center;
   gap: 8px;
@@ -283,4 +282,263 @@
   padding: 40px;
   color: #666;
   font-size: 16px;
+}
+
+/* PCの時：必要なら filter-panel を固定カラム表示に戻すなど、ここで分岐 */
+@media (min-width: 769px) {
+  /* 例：PCではオーバーレイ不要 */
+  .filter-overlay { display: none; }
+
+  /* PCでサイドカラムにするなら position: static にする等 */
+  /* .filter-panel { position: static; transform:none; height:auto; width:320px; box-shadow:none; border-radius:12px; } */
+  .filter-toggle-button,
+  .mobile-close-button {
+    display: none;
+  }
+}
+
+/* =========================
+   Mobile layout (<= 768px)
+   ========================= */
+@media (max-width: 768px) {
+  /* 非表示 */
+    .sort-container label,
+    .filter-divider {
+      display: none;
+    }
+
+  /* 全体余白をスマホ用に */
+  .product-list-container {
+    padding: 14px 12px;
+    min-height: auto;
+    margin-top: 60px;
+  }
+
+  /* レイアウト：PCの固定サイドバー前提を解除 */
+  .product-list-layout {
+    display: block;
+  }
+
+ 
+  /* コンテンツの左マージン＆上マージンをリセット */
+  .product-content {
+    margin-left: 0;
+    margin-top: 0;
+  }
+
+  /* 上部コントロール行：左に「絞り込み」ボタン、右に並び替え */
+  .sort-container {
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  
+
+  /* 並び替えセレクトを小さく */
+  .sort-select {
+    padding: 6px 10px;
+    border-radius: 10px;
+    font-size: 13px;
+    max-width: 150px;
+  }
+
+  /* ===== Overlay（外タップで閉じる面） ===== */
+.filter-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.15);
+  z-index: 1900;
+}
+
+/* ===== Filter panel（スマホはスライド） ===== */
+/* ===== Filter panel（スマホ：下から出る） ===== */
+.filter-panel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;                /* ★画面下に触れる */
+  top: auto;                /* ★上基準は使わない */
+  width: auto;              /* ★横は画面いっぱい */
+  background: #fff;
+  z-index: 2001;
+
+  /* 初期：完全に見えない（画面下に隠す） */
+  transform: translateY(110%);
+  transition: transform 0.25s ease;
+
+  /* デザインはそのまま（角丸・影） */
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  border-top-right-radius: 16px;
+  border-top-left-radius: 16px;    /* ★下から出るので上だけ丸く */
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
+
+  overflow: hidden;
+
+  /* ★必要な分だけ出る（中身に合わせる） */
+  height: auto;
+  max-height: 80vh;         /* 画面を超えない保険（必要なら調整） */
+}
+
+.filter-panel.mobile-open {
+  transform: translateY(0);
+}
+
+.filter-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 14px 14px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.filter-panel-header h3 {
+  margin: 0;
+  font-size: 15px;
+  color: #0f172a;
+}
+
+.mobile-close-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.mobile-close-button:hover {
+  background: rgba(15,23,42,0.06);
+}
+
+.filter-panel-body {
+  padding: 12px 12px 16px;
+  height: auto;             /* ★固定高をやめる */
+  max-height: calc(80vh - 56px); /* ヘッダー分を引く（56pxは概算） */
+  overflow: auto;
+}
+
+/* ===== form ===== */
+.filter-section {
+  margin: 10px 0;
+}
+
+.filter-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: #475569;
+}
+
+.filter-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  font-size: 14px;
+  outline: none;
+}
+
+.filter-input:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(96,165,250,0.25);
+}
+
+.filter-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.filter-clear-button,
+.filter-apply-button {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  cursor: pointer;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+}
+
+.filter-apply-button {
+  border: none;
+  background: #0ea5e9;
+  color: #fff;
+}
+
+.filter-apply-button:hover { filter: brightness(0.98); }
+.filter-clear-button:hover { background: #f8fafc; }
+
+/* 絞り込みボタン（スマホ用もPC用も綺麗に） */
+.filter-toggle-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  cursor: pointer;
+}
+
+
+
+  /* 商品一覧：2列に固定（画像の形） */
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 6px;
+  }
+
+  /* カードを少しコンパクトに */
+  .product-card {
+    border-radius: 12px;
+  }
+
+  .product-image-container {
+    height: 120px; /* 画像の高さを縮める */
+  }
+
+  .product-info {
+    padding: 10px;
+  }
+
+  .product-name {
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+
+  .product-price {
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+
+  .product-description {
+    font-size: 11px;
+    -webkit-line-clamp: 2;
+  }
+
+  /* 星ボタンを小さく */
+  .favorite-button {
+    width: 28px;
+    height: 28px;
+    bottom: 6px;
+    right: 6px;
+  }
+
+  .favorite-button svg {
+    width: 18px;
+    height: 18px;
+  }
 }

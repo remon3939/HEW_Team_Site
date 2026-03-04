@@ -1,5 +1,6 @@
 .contact-wrap {
   padding: 24px;
+  padding-top: 24vh;
   max-width: 720px;
   margin: 0 auto;
 }
@@ -58,4 +59,14 @@
 .contact-ng {
   color: #c33;
   margin: 8px 0 0;
+}
+
+/* =========================
+ Mobile Header override
+ ========================= */
+@media (max-width: 768px) {
+.contact-wrap {
+  padding: 24px;
+  padding-top: 18vh;
+}
 }

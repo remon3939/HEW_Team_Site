@@ -35,12 +35,11 @@ function Menu() {
         <ul className={styles.menuList}>
           {isLoggedIn && (
             <li>
-              <Link to="/profile" onClick={closeAnd}>
-                プロフィール
+              <Link to={isLoggedIn ? "/profile" : "/login"}>
+                {isLoggedIn ? "プロフィール" : "ログイン"}
               </Link>
             </li>
           )}
-
           <li>
             <Link to="/faq" onClick={closeAnd}>
               よくある質問

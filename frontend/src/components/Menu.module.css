@@ -38,13 +38,13 @@
     z-index: 900; /* サイドバーの下、他の要素の上 */
   }
   
-  
   .menuButton {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 160px;
-    /* height: 38px; */
+    width: 140px;
+    padding: 0 24px;
+    margin: 0 24px;
     height: 90%;
     margin-top: auto;
     margin-bottom: 0;
@@ -74,7 +74,6 @@
     color: black;
     /* font-weight: bold; */
   }
-  
   
   /* × */
   .closeButton {
@@ -121,5 +120,71 @@
   }
   
   
+  @media (max-width: 768px) {
+
+  .sidebar {
+    width: 100vw;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    right: 0;
+    transform: translateX(+100%);
+    background-color: rgba(0, 0, 0, 0.7);
+  }
   
+.open { transform: translateX(0); }
+
+.close {
+    transform: translateX(+100%);
+  }
+
+  .menuButton {
+    margin: 0;
+    width: 28px;
+    background-color: transparent;
+  }
+ 
+  .menuButton:hover {background: none}
   
+  /* ハンバーガーアイコン */
+  .hamburger {
+    margin: 4px;
+  }
+  
+  .hamburger span {
+    background-color: white;
+  }
+  
+  /* MENU */
+  .menuLabel {
+    display: none;
+  }
+
+  .closeButton {
+    color: white;
+  }
+  .closeButton:hover{ 
+    transform:none;
+  }
+
+  .menuList {
+    display: flex; 
+    flex-direction: column;          
+    justify-content: center; 
+    align-items: center; 
+    padding: 0;
+    margin-top: 20px;
+  }
+
+  .menuList a {
+    display: flex;          
+    justify-content: center; 
+    color: white;
+    padding: 10px;
+    margin: 0;
+  }
+  .menuList a:hover {
+    background: none
+  }
+  
+}

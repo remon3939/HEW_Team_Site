@@ -38,6 +38,7 @@ const ProductList: React.FC<ProductListProps> = ({
   const [loading, setLoading] = useState(true);
   const [sortBy, setSortBy] = useState("created_at");
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc");
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
 
   // UIの「お気に入り」表示（一覧の中で絞る用）
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
@@ -231,7 +232,23 @@ const ProductList: React.FC<ProductListProps> = ({
     return (
       <div className="product-list-container">
         <div className="product-list-layout">
-          <div className="filter-panel">
+          {isFilterOpen && (
+          <div
+            className="filter-overlay"
+            onPointerDown={() => setIsFilterOpen(false)}
+            />
+          )}
+          <div
+            className={`filter-panel ${isFilterOpen ? "mobile-open" : ""}`}
+            onPointerDown={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true">
+            <button
+              className="mobile-close-button"
+              onClick={() => setIsFilterOpen(false)}
+            >
+              ×
+            </button>
             <div className="filter-panel-header">
               <h3>絞り込み</h3>
             </div>
@@ -277,6 +294,12 @@ const ProductList: React.FC<ProductListProps> = ({
 
           <div className="product-content">
             <div className="sort-container">
+              <button
+                className="filter-toggle-button"
+                onClick={() => setIsFilterOpen((prev) => !prev)}
+              >
+                絞り込み
+              </button>
               <label htmlFor="sort-select">並び替え: </label>
               <select
                 id="sort-select"
@@ -303,7 +326,23 @@ const ProductList: React.FC<ProductListProps> = ({
   return (
     <div className="product-list-container">
       <div className="product-list-layout">
-        <div className="filter-panel">
+        {isFilterOpen && (
+          <div
+            className="filter-overlay"
+            onPointerDown={() => setIsFilterOpen(false)}
+          />
+        )}
+        <div
+          className={`filter-panel ${isFilterOpen ? "mobile-open" : ""}`}
+          onPointerDown={(e) => e.stopPropagation()}
+          role="dialog"
+          aria-modal="true">
+            <button
+              className="mobile-close-button"
+              onClick={() => setIsFilterOpen(false)}
+            >
+              ×
+            </button>
           <div className="filter-panel-header">
             <h3>絞り込み</h3>
           </div>
@@ -349,6 +388,12 @@ const ProductList: React.FC<ProductListProps> = ({
 
         <div className="product-content">
           <div className="sort-container">
+            <button
+              className="filter-toggle-button"
+              onClick={() => setIsFilterOpen((prev) => !prev)}
+            >
+              絞り込み
+            </button>
             <label htmlFor="sort-select">並び替え: </label>
             <select
               id="sort-select"

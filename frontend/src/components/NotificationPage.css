@@ -107,3 +107,12 @@
 .pageBody {
   padding-top: 150px; /* ←ここを微調整 */
 }
+
+/* =========================
+   Mobile layout (<= 768px)
+   ========================= */
+@media (max-width: 768px) {
+  .notification-page {
+    padding: 80px 16px 16px;
+  }
+}

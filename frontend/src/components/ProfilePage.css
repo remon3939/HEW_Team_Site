@@ -98,3 +98,13 @@
 .ProfileEmpty {
   color: #666;
 }
+
+/* =========================
+ Mobile Header override
+ ========================= */
+@media (max-width: 768px) {
+.ProfileMain {
+  padding: 24px;
+  padding-top: 12vh;
+  }
+}

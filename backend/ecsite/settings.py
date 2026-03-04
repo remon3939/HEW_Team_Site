@@ -75,9 +75,9 @@ DATABASES = {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'user_db',  # 作ったDB名
         'USER': 'root',
-        'PASSWORD': 'root',   # MAMP なら多くがこれ
+        'PASSWORD': '',   # MAMP なら多くがこれ
         'HOST': 'localhost',
-        'PORT': '8889', # MAMPが8889なら変更
+        'PORT': '3306', # MAMPが8889なら変更
         'OPTIONS': {
             'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
         }
