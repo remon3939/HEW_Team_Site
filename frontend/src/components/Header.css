@@ -101,13 +101,13 @@
   font-size: 16px;
   border-radius: 24px;
   border: none;
-  background: #D9D9D9;
-  color: black;
+  background: black;
+  color: white;
   flex-shrink: 0;
   cursor: pointer;
 }
 
-.authButton:hover {background-color: white;}
+.authButton:hover {background-color: rgba(0, 0, 0, 0.5);}
   
 .headerNav{
   display: flex;
@@ -150,7 +150,7 @@
   margin-bottom: 2px;
   font-size: 16px;
   font-weight: bold; 
-  color: black;
+  color: white;
   background-color: rgb(20, 166, 228);
   border-radius: 8px;
   border: none;
@@ -227,7 +227,7 @@
     display: flex !important;
     align-items: center;
     justify-content: right;
-    gap: 10px;
+    gap: 4px;
     padding: 0 10px;
 
     /* これが無いと margin-left:100px に負ける */
@@ -242,7 +242,7 @@
   .headerNav.headerNavMobile a {
     width: auto !important;
     padding: 6px 4px !important;
-    font-size: 10px !important;
+    font-size: 12px !important;
   }
 
   /* 通知をnavに */

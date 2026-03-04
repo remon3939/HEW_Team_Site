@@ -26,6 +26,8 @@ interface ProductListProps {
 
   // /favorites ページ用（お気に入りだけ表示）
   favoritesOnly?: boolean;
+
+  onSellClick?: () => void;  
 }
 
 const ProductList: React.FC<ProductListProps> = ({
@@ -33,6 +35,7 @@ const ProductList: React.FC<ProductListProps> = ({
   onProductClick,
   category = "goods",
   favoritesOnly = false,
+  onSellClick,  
 }) => {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
@@ -455,8 +458,18 @@ const ProductList: React.FC<ProductListProps> = ({
           )}
         </div>
       </div>
+        <button
+          className="sellButton"
+          onClick={() => {
+            if (onSellClick) onSellClick();
+          }}
+        >
+          出品
+        </button>
     </div>
   );
 };
+
+
 
 export default ProductList;

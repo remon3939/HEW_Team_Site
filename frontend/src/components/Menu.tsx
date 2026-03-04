@@ -7,10 +7,20 @@ function Menu() {
   const [isOpen, setIsOpen] = useState(false);
   const toggleMenu = () => setIsOpen((prev) => !prev);
 
-  const { isLoggedIn } = useAuth();
-
   // メニュー押したら閉じる用（UX）
   const closeAnd = () => setIsOpen(false);
+
+  const { isLoggedIn, logout } = useAuth();
+  const onLogout = async () => {
+    const ok = window.confirm("ログアウトしますか？");
+    if (!ok) return;
+
+    try {
+      await logout();
+    } catch (e: any) {
+      alert(e?.message || "ログアウト失敗");
+    }
+  };
 
   return (
     <>
@@ -33,13 +43,11 @@ function Menu() {
         </button>
 
         <ul className={styles.menuList}>
-          {isLoggedIn && (
-            <li>
-              <Link to={isLoggedIn ? "/profile" : "/login"}>
-                {isLoggedIn ? "プロフィール" : "ログイン"}
-              </Link>
-            </li>
-          )}
+          <li>
+            <Link to={isLoggedIn ? "/profile" : "/login"} onClick={closeAnd}>
+              {isLoggedIn ? "プロフィール" : "ログイン"}
+            </Link>
+          </li>
           <li>
             <Link to="/faq" onClick={closeAnd}>
               よくある質問
@@ -50,6 +58,13 @@ function Menu() {
               お問い合わせ
             </Link>
           </li>
+          {isLoggedIn && (
+            <li className={styles.menuLogout}>
+              <button onClick={onLogout}>
+                ログアウト
+              </button>
+            </li>
+          )}
         </ul>
       </aside>
     </>

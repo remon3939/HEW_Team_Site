@@ -173,6 +173,7 @@ function AppInner() {
               searchQuery={searchQuery}
               onProductClick={handleProductClick}
               category="goods"
+              onSellClick={handleListingClick}
             />
           }
         />

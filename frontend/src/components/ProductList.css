@@ -292,7 +292,8 @@
   /* PCでサイドカラムにするなら position: static にする等 */
   /* .filter-panel { position: static; transform:none; height:auto; width:320px; box-shadow:none; border-radius:12px; } */
   .filter-toggle-button,
-  .mobile-close-button {
+  .mobile-close-button,
+  .sellButton{
     display: none;
   }
 }
@@ -539,6 +540,34 @@
 
   .favorite-button svg {
     width: 18px;
-    height: 18px;
+    height: 18px;}
+
+  .sellButton {
+    position: fixed;
+
+    right: 20px; /* ←右に配置 */
+    bottom: calc(42px + env(safe-area-inset-bottom));
+
+    width: 60px;
+    height: 60px;
+
+    border-radius: 50%; /* ←丸ボタン */
+
+    background: #1da1f2;
+    color: white;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    border: none;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+
+    z-index: 1200;
   }
+  
 }
